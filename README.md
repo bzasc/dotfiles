@@ -15,6 +15,7 @@ Minhas configurações pessoais.
 | `karabiner/` | Karabiner-Elements (Caps Lock como hyper key) |
 | `kitty/`     | Terminal Kitty                                |
 | `nvim/`      | Neovim (ver [nvim/README.md](nvim/README.md)) |
+| `rex/`       | Terminal Rex (atalhos espelhando o tmux)      |
 | `starship/`  | Prompt Starship                               |
 | `tmux/`      | Tmux + scripts e layouts                      |
 | `wezterm/`   | Terminal WezTerm                              |
@@ -64,6 +65,18 @@ Use no diretório do projeto:
 ```bash
 devsession           # usa o nome da pasta atual como nome da sessão
 devsession workspace    # usa um nome de sessão explícito
+```
+
+Dentro do [Rex](https://www.superlogical.com/rex) o mesmo comando monta esse layout como uma sessão do Rex, em vez do tmux.
+
+### Rex
+
+`rex/init.lua` espelha os atalhos do `tmux/tmux.conf` (prefixo `ctrl+s`). Depois de editar:
+
+```bash
+rex config check     # valida o arquivo
+rex config reload    # aplica (ou prefixo + r)
+rex keymap           # mostra o que o app carregou
 ```
 
 ### macOS (Homebrew)

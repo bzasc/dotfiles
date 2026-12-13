@@ -17,6 +17,7 @@
     ~/.config/helix: helix
     ~/.config/tmux: tmux
     ~/.config/herdr/config.toml: herdr/config.toml
+    ~/.config/rex/init.lua: rex/init.lua
     ~/.config/karabiner/karabiner.json: karabiner/karabiner.json
     ~/.config/fastfetch: fastfetch
     ~/.config/starship: starship
