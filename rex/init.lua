@@ -20,6 +20,8 @@
 --                                     (highlight color: Red)
 --   automatic-rename on               Settings > Terminal > Titles
 --   status bar position/visibility    Settings > Interface > Toolbar
+--   font, theme, color space          the "Apply Dotfiles Settings" action at
+--                                     the end of this file (same as Ghostty)
 --
 -- No equivalent in Rex:
 --   history-limit 100000   scrollback is a fixed ~64 MiB per terminal
@@ -227,6 +229,11 @@ rex.bind(P .. "shift+;", "client.palette.toggle")
 -- App settings
 -- ---------------------------------------------------------------------------
 
+-- ghostty: theme = bzarro. Rex imports the Ghostty theme file itself, so the
+-- palette lives only in ../ghostty/themes/bzarro (install.conf.yaml links
+-- ../ghostty to ~/.config/ghostty). The import needs an absolute path.
+local GHOSTTY_THEME = os.getenv("HOME") .. "/.config/ghostty/themes/bzarro"
+
 -- Rex keeps these in the app, not in this file, so this action re-applies
 -- them on a fresh install: run "Apply Dotfiles Settings" from the command
 -- palette. Values mirror ../ghostty/config.
@@ -240,5 +247,11 @@ rex.action{
     })
     -- ghostty: font-size = 14.5
     rex.client.queue("client.setting.terminal.typography.size", { value = 14.5 })
+    -- ghostty: window-colorspace = "display-p3"
+    -- Without it the same hex values are read as sRGB and look duller.
+    rex.client.queue("client.setting.terminal.colors.display_p3", { value = true })
+    -- ghostty: theme = bzarro
+    -- Adds the palette to Rex's custom themes and selects it.
+    rex.client.queue("client.theme.import", { path = GHOSTTY_THEME })
   end,
 }

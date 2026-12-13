@@ -79,6 +79,8 @@ rex config reload    # aplica (ou prefixo + r)
 rex keymap           # mostra o que o app carregou
 ```
 
+Fonte, tema (`ghostty/themes/bzarro`) e espaço de cor ficam guardados no app, não no `init.lua`. Para aplicar os mesmos do Ghostty, rode **Apply Dotfiles Settings** na paleta de comandos (prefixo + `:`).
+
 ### macOS (Homebrew)
 
 ```bash
